@@ -173,6 +173,98 @@ h1 {
   height: 86px;
 }
 
+/* Seção de serviços */
+.services-section {
+  padding-top: 1.5rem;
+}
+
+.services-section .container {
+  border-top: none;
+  padding-top: 0;
+}
+
+.services-layout {
+  display: grid;
+  gap: 1.3rem;
+}
+
+.services-kicker {
+  color: var(--color-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  margin-bottom: 0.55rem;
+}
+
+.services-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 9vw, 4.6rem);
+  line-height: 0.98;
+  color: var(--color-white);
+  margin-bottom: 1rem;
+  max-width: 12ch;
+}
+
+.services-image {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.services-list {
+  list-style: none;
+  border-top: 1px solid rgba(181, 122, 57, 0.55);
+}
+
+.service-link {
+  text-decoration: none;
+  color: var(--color-offwhite);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 1rem 0.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.service-number {
+  color: rgba(213, 178, 140, 0.92);
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+}
+
+.service-name {
+  font-size: clamp(1.16rem, 3.8vw, 1.5rem);
+}
+
+.service-arrow {
+  color: rgba(213, 178, 140, 0.95);
+  font-size: 1rem;
+}
+
+.services-book-button {
+  margin-top: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid rgba(181, 122, 57, 0.8);
+  color: var(--color-offwhite);
+  padding: 0.78rem 1rem;
+  font-weight: 600;
+  background: rgba(16, 13, 11, 0.45);
+}
+
+.service-link:hover .service-name,
+.services-book-button:hover {
+  color: var(--color-white);
+}
+
 /* Seções abaixo: somente estrutura simples */
 .section-block {
   padding: 1rem 0;
@@ -223,6 +315,14 @@ p {
 
   .mobile-bottom-nav-space {
     height: 28px;
+  }
+
+  .services-layout {
+    gap: 1.6rem;
+  }
+
+  .services-book-button {
+    max-width: 360px;
   }
 }
 
@@ -278,5 +378,32 @@ p {
 
   .mobile-bottom-nav-space {
     display: none;
+  }
+
+  .services-section {
+    padding-top: 2.3rem;
+  }
+
+  .services-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.6rem;
+    align-items: start;
+  }
+
+  .services-image {
+    aspect-ratio: 16 / 11;
+  }
+
+  .services-list-area {
+    padding-top: 5.2rem;
+  }
+
+  .service-link {
+    padding: 1.35rem 0.2rem;
+  }
+
+  .services-book-button {
+    margin-top: 1.4rem;
+    max-width: 100%;
   }
 }
