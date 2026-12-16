@@ -4,9 +4,12 @@
 
 :root {
   --color-black: #100d0b;
+  --color-graphite: #191919;
   --color-brown-dark: #302218;
   --color-amber: #b57a39;
   --color-champagne: #d5b28c;
+  --color-bronze: #8e673e;
+  --color-gold-soft: #b99963;
   --color-offwhite: #f4ede4;
   --color-white: #ffffff;
 
@@ -29,7 +32,10 @@ html {
 
 body {
   font-family: var(--font-main);
-  background: var(--color-black);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(181, 122, 57, 0.16), transparent 34%),
+    radial-gradient(circle at 12% 55%, rgba(96, 70, 44, 0.12), transparent 40%),
+    linear-gradient(180deg, #0b0b0b 0%, var(--color-graphite) 40%, #0d0d0d 100%);
   color: var(--color-offwhite);
   overflow-x: hidden;
 }
@@ -55,7 +61,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 28%;
   z-index: -3;
 }
 
@@ -65,8 +71,8 @@ body {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(circle at 76% 12%, rgba(181, 122, 57, 0.22), transparent 38%),
-    linear-gradient(to top, rgba(16, 13, 11, 0.86), rgba(16, 13, 11, 0.32));
+    radial-gradient(circle at 80% 10%, rgba(181, 122, 57, 0.18), transparent 38%),
+    linear-gradient(to top, rgba(9, 9, 9, 0.9), rgba(9, 9, 9, 0.34));
 }
 
 /* Header transparente */
@@ -117,8 +123,8 @@ body {
   justify-content: center;
   text-decoration: none;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(213, 178, 140, 0.4);
+  background: rgba(17, 17, 17, 0.45);
   color: var(--color-white);
   font-size: 0.84rem;
   font-weight: 600;
@@ -165,7 +171,16 @@ h1 {
   padding: 0.72rem 1.2rem;
   font-weight: 700;
   color: var(--color-black);
-  background: linear-gradient(120deg, var(--color-champagne), var(--color-amber));
+  background: linear-gradient(120deg, var(--color-gold-soft), var(--color-amber));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.hero-book-button:hover,
+.header-book-button:hover,
+.services-book-button:hover,
+.team-book-link:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
 }
 
 /* Espaço para futura navegação inferior (somente mobile) */
@@ -186,6 +201,7 @@ h1 {
 .services-layout {
   display: grid;
   gap: 1.3rem;
+  animation: fade-up 0.7s ease both;
 }
 
 .services-kicker {
@@ -212,6 +228,11 @@ h1 {
   aspect-ratio: 4 / 5;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.35s ease;
+}
+
+.services-image:hover {
+  transform: scale(1.01);
 }
 
 .services-list {
@@ -265,14 +286,112 @@ h1 {
   color: var(--color-white);
 }
 
+/* Seção de profissionais */
+.team-section {
+  padding-top: 1.8rem;
+  animation: fade-up 0.7s ease both;
+}
+
+.team-kicker {
+  color: var(--color-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  margin-bottom: 0.55rem;
+}
+
+.team-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.95rem, 8.5vw, 4.5rem);
+  line-height: 0.98;
+  color: var(--color-white);
+  margin-bottom: 0.65rem;
+  max-width: 12.5ch;
+}
+
+.team-description {
+  max-width: 72ch;
+  color: rgba(244, 237, 228, 0.85);
+  margin-bottom: 1rem;
+}
+
+/* Mobile: galeria horizontal estilo app */
+.team-gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(245px, 84%);
+  gap: 0.9rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.3rem;
+}
+
+.team-gallery::-webkit-scrollbar {
+  height: 7px;
+}
+
+.team-gallery::-webkit-scrollbar-thumb {
+  background: rgba(181, 122, 57, 0.55);
+  border-radius: 999px;
+}
+
+.team-member {
+  scroll-snap-align: start;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+  border-radius: 10px;
+  padding: 0.35rem;
+}
+
+.team-photo {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s ease;
+}
+
+.team-member:hover .team-photo {
+  transform: scale(1.03);
+}
+
+.team-member h3 {
+  margin-top: 0.65rem;
+  color: var(--color-white);
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+
+.team-role {
+  color: rgba(213, 178, 140, 0.95);
+  margin-top: 0.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.team-book-link {
+  text-decoration: none;
+  color: var(--color-offwhite);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 0.65rem;
+  display: inline-flex;
+  font-weight: 600;
+}
+
+.team-book-link:hover {
+  color: var(--color-white);
+}
+
 /* Seções abaixo: somente estrutura simples */
 .section-block {
-  padding: 1rem 0;
+  padding: 1.1rem 0;
 }
 
 .section-block .container {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: 1rem;
+  border-top: 1px solid rgba(185, 153, 99, 0.25);
+  padding-top: 1.1rem;
 }
 
 h2 {
@@ -285,13 +404,139 @@ p {
 }
 
 .site-footer {
-  padding: 1rem 0 1.7rem;
+  margin-top: 0.8rem;
+  padding: 1rem 0 6rem;
+  border-top: 1px solid rgba(185, 153, 99, 0.28);
+  background: linear-gradient(180deg, rgba(15, 15, 15, 0.3), rgba(11, 11, 11, 0.75));
 }
 
+.footer-layout {
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+}
+
+.footer-logo-frame {
+  width: 172px;
+  height: 46px;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-nav a {
+  color: rgba(244, 237, 228, 0.9);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.footer-note,
 .site-footer p {
   text-align: center;
-  font-size: 0.86rem;
-  color: rgba(244, 237, 228, 0.6);
+  font-size: 0.83rem;
+  color: rgba(244, 237, 228, 0.62);
+  max-width: 62ch;
+}
+
+.mobile-fixed-book {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: min(92%, 420px);
+  z-index: 30;
+  text-decoration: none;
+  border-radius: 999px;
+  border: 1px solid rgba(185, 153, 99, 0.85);
+  background: rgba(15, 15, 15, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--color-offwhite);
+  text-align: center;
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+}
+
+.demo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 5.2rem;
+  transform: translateX(-50%);
+  z-index: 35;
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid rgba(213, 178, 140, 0.6);
+  color: var(--color-offwhite);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.84rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.demo-toast.is-visible {
+  opacity: 1;
+}
+
+/* Experiência com vídeo */
+.experience-section {
+  padding-top: 2rem;
+}
+
+.experience-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.experience-kicker {
+  color: var(--color-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  margin-bottom: 0.55rem;
+}
+
+.experience-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.8rem, 7.5vw, 3.6rem);
+  line-height: 1;
+  color: var(--color-white);
+  margin-bottom: 0.65rem;
+  max-width: 14ch;
+}
+
+.experience-description {
+  max-width: 60ch;
+}
+
+.experience-video-wrap {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(213, 178, 140, 0.26);
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+.experience-video {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Tablet */
@@ -324,6 +569,25 @@ p {
   .services-book-button {
     max-width: 360px;
   }
+
+  .team-section {
+    padding-top: 2rem;
+  }
+
+  .team-description {
+    margin-bottom: 1.2rem;
+  }
+
+  .team-gallery {
+    grid-auto-columns: minmax(280px, 46%);
+    gap: 1rem;
+  }
+
+  .experience-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3rem;
+    align-items: start;
+  }
 }
 
 /* Desktop */
@@ -348,6 +612,11 @@ p {
     color: rgba(255, 255, 255, 0.9);
     text-decoration: none;
     font-size: 1rem;
+    transition: color 0.2s ease;
+  }
+
+  .main-nav a:hover {
+    color: var(--color-gold-soft);
   }
 
   .brand-logo-frame {
@@ -361,9 +630,9 @@ p {
 
   .header-book-button {
     justify-self: end;
-    background: rgba(255, 255, 255, 0.95);
-    color: var(--color-black);
-    border-color: rgba(255, 255, 255, 0.95);
+    background: rgba(15, 15, 15, 0.55);
+    color: var(--color-white);
+    border-color: rgba(213, 178, 140, 0.5);
     padding: 0.64rem 1.35rem;
     font-size: 1rem;
   }
@@ -405,5 +674,38 @@ p {
   .services-book-button {
     margin-top: 1.4rem;
     max-width: 100%;
+  }
+
+  .team-section {
+    padding-top: 2.4rem;
+  }
+
+  .team-gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    gap: 1.1rem;
+  }
+
+  .team-member h3 {
+    font-size: 1.85rem;
+  }
+
+  .experience-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2rem;
+  }
+
+  .site-footer {
+    padding-bottom: 2rem;
+  }
+
+  .mobile-fixed-book,
+  .demo-toast {
+    display: none;
+  }
+
+  .hero-bg-image {
+    object-position: center 20%;
   }
 }
